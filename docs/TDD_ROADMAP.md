@@ -1,15 +1,15 @@
 # TDD Implementation Roadmap
 
-> **Current Status**: Environment, architecture, rules, and skills setup complete. Implementation has **not** started yet.
+> **Current Status**: Phase 1 (Backend Foundation & Database Setup) complete. Next up: Phase 2 (User Authentication).
 > Execute each slice strictly in **RED → GREEN → REFACTOR** order with AI co-authored commits.
 
 ---
 
 ## Phase 1 — Backend Foundation & Database Setup
 
-- [ ] Initialize `backend/` (`package.json`, `tsconfig.json` strict mode, Vitest, Supertest, Express, Zod, Prisma).
-- [ ] Configure real disk-backed SQLite database (`prisma/schema.prisma`) with `User`, `Event`, `Booking` models and initial migration.
-- [ ] Add core domain error hierarchy and central error-handling middleware (TDD).
+- [x] Initialize `backend/` (`package.json`, `tsconfig.json` strict mode, Vitest, Supertest, Express, Zod, Prisma).
+- [x] Configure real disk-backed SQLite database (`prisma/schema.prisma`) with `User`, `Event`, `Booking` models and initial migration.
+- [x] Add core domain error hierarchy and central error-handling middleware (TDD).
 
 ## Phase 2 — User Authentication (TDD)
 
