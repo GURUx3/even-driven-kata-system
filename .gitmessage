@@ -1,0 +1,12 @@
+# <type>(<scope>): <short summary>
+# Types: feat | test | refactor | fix | docs | chore | style
+#
+# TDD Pattern Reminder:
+# - test(...): [RED] add failing test for <behavior>
+# - feat(...): [GREEN] implement <behavior> to pass tests
+# - refactor(...): [REFACTOR] clean up <module> keeping tests green
+#
+# Explain WHAT and WHY (not just how), and note AI assistance if used.
+
+
+Co-authored-by: Antigravity <AI@users.noreply.github.com>
