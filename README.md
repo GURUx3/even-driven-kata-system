@@ -2,7 +2,7 @@
 
 A full-stack **Event Ticket Booking System** engineered around **Clean Architecture**, **SOLID principles**, strict **Red-Green-Refactor Test-Driven Development (TDD)**, and transparent **AI Co-Worker** workflows.
 
-> **Workspace Status**: **Phase 1 Complete** — `backend/` foundation, disk-backed SQLite Prisma schema (`User`, `Event`, `Booking`), domain error hierarchy, central error middleware, and `/api/health` are implemented and verified. Next: Phase 2 (User Authentication) in [`docs/TDD_ROADMAP.md`](./docs/TDD_ROADMAP.md).
+> **Workspace Status**: **Phases 1–5 Implemented** — disk-backed SQLite persistence, authentication, Events CRUD/search, atomic ticket booking/cancellation, seat management, booking history, and the React frontend are implemented and verified. Frontend screenshots and final submission preparation remain; see [`docs/TDD_ROADMAP.md`](./docs/TDD_ROADMAP.md).
 
 ---
 
@@ -14,7 +14,7 @@ A full-stack **Event Ticket Booking System** engineered around **Clean Architect
 - [Core Features & Business Rules](#core-features--business-rules)
 - [API Endpoints Summary](#api-endpoints-summary)
 - [AI Co-Worker Setup & Skills](#ai-co-worker-setup--skills)
-- [Local Setup & Running (Planned)](#local-setup--running-planned)
+- [Local Setup & Running](#local-setup--running)
 - [Screenshots](#screenshots)
 - [Test Report](#test-report)
 - [My AI Usage](#my-ai-usage)
@@ -89,7 +89,7 @@ For full details, see:
 
 ## Tech Stack
 
-| Layer | Planned Technology | Purpose |
+| Layer | Technology | Purpose |
 | :--- | :--- | :--- |
 | **Backend Runtime** | Node.js (v24+) & TypeScript (`strict`) | Type-safe REST API |
 | **Web Framework** | Express + Zod | Routing, request validation, centralized error handling |
@@ -143,9 +143,7 @@ This repository is pre-configured with project rules and progressive skills so a
 
 ---
 
-## Local Setup & Running (Planned)
-
-> Commands below reflect the planned `backend/` and `frontend/` workspace layout once Phases 1–5 are implemented.
+## Local Setup & Running
 
 ### Prerequisites
 
@@ -154,28 +152,28 @@ This repository is pre-configured with project rules and progressive skills so a
 
 ### 1. Backend API
 
+Run these commands from the repository root. Start the API and frontend in separate terminals.
+
 ```powershell
-cd backend
-npm install
-npx prisma migrate dev
-npm test
-npm run dev
+npm --prefix backend install
+npm --prefix backend run prisma:migrate
+npm --prefix backend run dev
 ```
 
 ### 2. Frontend SPA
 
 ```powershell
-cd frontend
-npm install
-npm test
-npm run dev
+npm --prefix frontend install
+npm --prefix frontend run dev
 ```
+
+The frontend uses `http://localhost:4000/api` by default. Set `VITE_API_URL` when the API is hosted elsewhere.
 
 ---
 
 ## Screenshots
 
-> _Screenshots of the Events Dashboard, Booking Modal, My Bookings, and Admin Event Management UI will be added here once Phase 5 is completed._
+> _Screenshots of the Events Dashboard, Booking Modal, My Bookings, and Admin Event Management UI remain to be captured._
 
 ---
 
@@ -187,7 +185,43 @@ npm run dev
 - **Tests**: `7 passed (7)`
 - **Typecheck (`tsc --noEmit`)**: Passed with 0 errors
 
-> _Additional unit, integration, frontend, and coverage reports will be added as Phases 2–6 are completed._
+### Backend — Phase 2 (User Authentication)
+
+- **Test Files**: `6 passed (6)`
+- **Tests**: `27 passed (27)` using `npm --prefix backend run test:coverage`
+- **Typecheck (`npm --prefix backend run typecheck`)**: Passed
+- **Build (`npm --prefix backend run build`)**: Passed
+- **Coverage**: 93.35% statements/lines, 88.63% branches, 97.56% functions
+- **Integration persistence**: Registration verified against disk-backed SQLite; stored password differs from plaintext.
+
+### Backend — Phase 3 (Events CRUD & Search)
+
+- **Integration tests**: `33 passed (33)` against disk-backed SQLite, including CRUD, RBAC, validation, uniqueness, search filters, and upcoming-event ordering.
+- **Combined backend suite**: `7 passed (7)` test files, `60 passed (60)` tests using `npm --prefix backend run test:coverage`.
+- **Coverage**: 92.27% statements/lines, 90.52% branches, 97.33% functions.
+- **Typecheck (`npm --prefix backend run typecheck`)**: Passed.
+- **Build (`npm --prefix backend run build`)**: Passed.
+
+### Backend — Phase 4 (Bookings & Seat Management)
+
+- **Integration tests**: `30 passed (30)` against disk-backed SQLite, including validation boundaries, snapshot integrity, ownership, exact event-start time, atomic seat restoration, and concurrent booking/cancellation.
+- **Combined backend suite**: `8 passed (8)` test files, `90 passed (90)` tests using `npm --prefix backend run test:coverage`.
+- **Coverage**: 93.32% statements/lines, 91.08% branches, 97.16% functions.
+- **Typecheck (`npm --prefix backend run typecheck`)**: Passed.
+- **Build (`npm --prefix backend run build`)**: Passed.
+
+### Frontend — Phase 5 (React SPA)
+
+- **Test Files**: `9 passed (9)` using `npm --prefix frontend test`.
+- **Tests**: `23 passed (23)` covering authentication state, API clients, event-card states, page flows, admin actions, and protected routes.
+- **Build (`npm --prefix frontend run build`)**: Passed (TypeScript project build and Vite production bundle).
+- **Lint (`npm --prefix frontend run lint`)**: Completed with no errors and 6 React lint warnings.
+
+### Full Regression Verification
+
+- **Backend**: `8 passed (8)` test files, `90 passed (90)` tests using `npm --prefix backend test`.
+- **Backend typecheck (`npm --prefix backend run typecheck`)**: Passed.
+- **Frontend**: `9 passed (9)` test files, `23 passed (23)` tests; production build passed.
 
 ---
 
@@ -196,12 +230,17 @@ npm run dev
 ### AI Tools Used
 
 - **Antigravity (Gemini)** — AI coding assistant used during workspace initialization and architecture design.
+- **Copilot SDK in VS Code** — AI assistant used to implement and verify the Phase 2 authentication, Phase 3 events, Phase 4 booking APIs, and Phase 5 React frontend.
 
 ### How AI Was Used
 
 - **Project Analysis & Specification**: Extracted functional requirements, API endpoints, business rules, and submission policies from the kata specification into structured documentation (`docs/ARCHITECTURE.md`, `docs/API_SPEC.md`, `docs/BUSINESS_RULES.md`, `docs/TDD_ROADMAP.md`).
 - **AI Co-Worker Environment Setup**: Created repository-level rules (`AGENTS.md`, `GEMINI.md`), custom workflow skills (`.agents/skills/*/SKILL.md`), `.gitignore`, `prompts/` guidelines, and `.gitmessage` configured with the required `Co-authored-by` trailer.
 - **Phase 1 Backend Foundation (TDD)**: Scaffolded `backend/` with TypeScript strict mode, Express, Zod, Vitest, Supertest, and disk-backed SQLite via Prisma; authored RED tests before implementing the pure domain error hierarchy and central error middleware.
+- **Phase 2 User Authentication (TDD)**: Connected the auth service and security adapters to registration/login routes, added request validation and the Prisma user repository, then verified the existing failing-first integration tests, JWT/RBAC middleware tests, disk-backed persistence, and coverage.
+- **Phase 3 Events CRUD & Search (TDD)**: Added failing-first disk-backed API tests and the event domain port, application service, Prisma repository, validation/controller/routes, and admin authorization; verified CRUD/search cases and isolated the integration suite's SQLite database.
+- **Phase 4 Bookings & Seat Management (TDD)**: Added failing-first integration tests for booking, cancellation, ownership, validation, snapshots, and concurrency; implemented transaction-backed seat reservation/restoration, booking history, admin seat additions, and test-clock injection.
+- **Phase 5 Frontend SPA (TDD)**: Added tests for authentication state, API interactions, event and booking flows, admin event management, and protected routes; implemented the responsive React/Tailwind UI and verified all frontend tests and the production build.
 - **Documentation**: Structured `README.md` with Clean Architecture diagrams and live Phase 1 verification metrics.
 
 ### Reflection on AI Impact
