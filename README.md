@@ -2,7 +2,7 @@
 
 A full-stack **Event Ticket Booking System** engineered around **Clean Architecture**, **SOLID principles**, strict **Red-Green-Refactor Test-Driven Development (TDD)**, and transparent **AI Co-Worker** workflows.
 
-> **Workspace Status**: **Phases 1–5 Implemented** — disk-backed SQLite persistence, authentication, Events CRUD/search, atomic ticket booking/cancellation, seat management, booking history, and the React frontend are implemented and verified. Frontend screenshots and final submission preparation remain; see [`docs/TDD_ROADMAP.md`](./docs/TDD_ROADMAP.md).
+> **Workspace Status**: **Phases 1–5 Implemented** — disk-backed SQLite persistence, authentication, Events CRUD/search, atomic ticket booking/cancellation, seat management, booking history, and the React frontend are implemented. Phase 6 tests, screenshots, and README updates are complete; raw transcript exports remain unavailable, and the latest existing commit (`841fd32`) lacks the required co-author trailer.
 
 ---
 
@@ -173,7 +173,27 @@ The frontend uses `http://localhost:4000/api` by default. Set `VITE_API_URL` whe
 
 ## Screenshots
 
-> _Screenshots of the Events Dashboard, Booking Modal, My Bookings, and Admin Event Management UI remain to be captured._
+> Screenshots below show the responsive narrow-screen layout with preview API responses; no real user data is included.
+
+### Account access
+
+![Sign-in form and responsive account layout](./docs/screenshots/login-form.png)
+
+### Discover and book
+
+![Upcoming events and compact search filters](./docs/screenshots/events.png)
+
+![Event listing and booking action](./docs/screenshots/event-card.png)
+
+![Booking receipt with animated confirmation](./docs/screenshots/booking-receipt.png)
+
+### Manage bookings and events
+
+![My bookings with status and cancellation action](./docs/screenshots/my-bookings.png)
+
+![Admin event creation form](./docs/screenshots/admin.png)
+
+![Admin event management controls](./docs/screenshots/admin-events.png)
 
 ---
 
@@ -213,15 +233,16 @@ The frontend uses `http://localhost:4000/api` by default. Set `VITE_API_URL` whe
 ### Frontend — Phase 5 (React SPA)
 
 - **Test Files**: `9 passed (9)` using `npm --prefix frontend test`.
-- **Tests**: `23 passed (23)` covering authentication state, API clients, event-card states, page flows, admin actions, and protected routes.
+- **Tests**: `27 passed (27)` covering authentication state, API clients, event-card states, booking confirmation, compact advanced filters, cancellation confirmation, admin actions, and protected routes.
 - **Build (`npm --prefix frontend run build`)**: Passed (TypeScript project build and Vite production bundle).
-- **Lint (`npm --prefix frontend run lint`)**: Completed with no errors and 6 React lint warnings.
+- **Lint (`npm --prefix frontend run lint`)**: Completed with no errors and 6 existing React lint warnings.
+- **Hallmark redesign check**: Wayfind app redesign rendered at desktop and mobile sizes; `0 FAIL`, `0 REFLEX`, `0 WARN`; retained 8/8 links, 4/4 fields, 39/39 handlers, and 3/3 headings.
 
 ### Full Regression Verification
 
 - **Backend**: `8 passed (8)` test files, `90 passed (90)` tests using `npm --prefix backend test`.
 - **Backend typecheck (`npm --prefix backend run typecheck`)**: Passed.
-- **Frontend**: `9 passed (9)` test files, `23 passed (23)` tests; production build passed.
+- **Frontend**: `9 passed (9)` test files, `27 passed (27)` tests; production build passed; lint completed with 6 existing warnings.
 
 ---
 
@@ -230,7 +251,8 @@ The frontend uses `http://localhost:4000/api` by default. Set `VITE_API_URL` whe
 ### AI Tools Used
 
 - **Antigravity (Gemini)** — AI coding assistant used during workspace initialization and architecture design.
-- **Copilot SDK in VS Code** — AI assistant used to implement and verify the Phase 2 authentication, Phase 3 events, Phase 4 booking APIs, and Phase 5 React frontend.
+- **Copilot SDK in VS Code** — AI assistant used to implement and verify the Phase 2 authentication, Phase 3 events, Phase 4 booking APIs, and Phase 5 React frontend and UI redesign.
+- **Hallmark v2.0.0** — design skill used for the Wayfind redesign direction and rendered accessibility/visual gate checks.
 
 ### How AI Was Used
 
@@ -241,10 +263,12 @@ The frontend uses `http://localhost:4000/api` by default. Set `VITE_API_URL` whe
 - **Phase 3 Events CRUD & Search (TDD)**: Added failing-first disk-backed API tests and the event domain port, application service, Prisma repository, validation/controller/routes, and admin authorization; verified CRUD/search cases and isolated the integration suite's SQLite database.
 - **Phase 4 Bookings & Seat Management (TDD)**: Added failing-first integration tests for booking, cancellation, ownership, validation, snapshots, and concurrency; implemented transaction-backed seat reservation/restoration, booking history, admin seat additions, and test-clock injection.
 - **Phase 5 Frontend SPA (TDD)**: Added tests for authentication state, API interactions, event and booking flows, admin event management, and protected routes; implemented the responsive React/Tailwind UI and verified all frontend tests and the production build.
+- **Phase 5 UI redesign (TDD)**: Used Hallmark's Wayfind theme to redesign the auth, event, booking, and admin screens; removed the standalone G mark, added a reduced-motion-aware booking check and receipt, added search reset and destructive-action confirmations, and verified 25 frontend tests, the production build, and the rendered Hallmark gates.
+- **Phase 5 visual refinement**: Reworked the interface toward a restrained, warm marketplace style with a system sans-serif, softer surfaces, quieter borders, clearer spacing, and smaller type; moved date/price filters into a native disclosure and added tests for opening and submitting them.
 - **Documentation**: Structured `README.md` with Clean Architecture diagrams and live Phase 1 verification metrics.
 
 ### Reflection on AI Impact
 
-Setting up explicit specifications, rules, and modular skills *before* writing code establishes shared guardrails for both human and AI contributors—preventing premature implementation, ensuring Red-Green-Refactor discipline, and keeping every architectural boundary explicit.
+Setting up explicit specifications, rules, and modular skills *before* writing code establishes shared guardrails for both human and AI contributors—preventing premature implementation, ensuring Red-Green-Refactor discipline, and keeping every architectural boundary explicit. User feedback also helped refine the first visual direction into a calmer, more compact marketplace experience.
 
-> Raw, unedited AI conversation exports for all sessions are stored in [`prompts/`](./prompts/).
+> **Submission items remain:** [`prompts/`](./prompts/) currently contains only its archive instructions. Complete, unedited source exports from every AI session still need to be added; summaries are not being substituted. The history review also found that commit `841fd32` has no required co-author trailer; it was not amended.

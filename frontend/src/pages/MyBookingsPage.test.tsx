@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MyBookingsPage } from './MyBookingsPage';
 import { cancelBooking, getMyBookings } from '../api/bookingsApi';
 import type { Booking } from '../types/models';
@@ -59,8 +59,13 @@ const bookings: Booking[] = [
 
 describe('MyBookingsPage', () => {
   beforeEach(() => {
+    vi.stubGlobal('confirm', vi.fn().mockReturnValue(true));
     vi.mocked(getMyBookings).mockResolvedValue(bookings);
     vi.mocked(cancelBooking).mockResolvedValue(bookings[0]);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('shows event booking details but only offers cancellation for confirmed future bookings', async () => {
@@ -80,5 +85,18 @@ describe('MyBookingsPage', () => {
 
     await waitFor(() => expect(cancelBooking).toHaveBeenCalledWith('booking-upcoming'));
     expect(getMyBookings).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps a booking when the cancellation confirmation is declined', async () => {
+    vi.mocked(window.confirm).mockReturnValue(false);
+    render(<MyBookingsPage />);
+    await screen.findByText('Future Concert');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel booking' }));
+
+    expect(window.confirm).toHaveBeenCalledWith(
+      'Cancel your booking for "Future Concert"? This cannot be undone.',
+    );
+    expect(cancelBooking).not.toHaveBeenCalled();
   });
 });

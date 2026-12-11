@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdminPage } from './AdminPage';
 import { addSeats, createEvent, deleteEvent, getEvents, updateEvent } from '../api/eventsApi';
 import type { Event } from '../types/models';
@@ -27,6 +27,7 @@ const event: Event = {
 
 describe('AdminPage', () => {
   beforeEach(() => {
+    vi.stubGlobal('confirm', vi.fn().mockReturnValue(true));
     vi.mocked(getEvents).mockResolvedValue([event]);
     vi.mocked(createEvent).mockResolvedValue(event);
     vi.mocked(updateEvent).mockResolvedValue({ ...event, name: 'Updated Jazz Night' });
@@ -36,6 +37,10 @@ describe('AdminPage', () => {
       seatsAvailable: 30,
     });
     vi.mocked(deleteEvent).mockResolvedValue();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('creates a new event from validated form values', async () => {
@@ -83,6 +88,9 @@ describe('AdminPage', () => {
     await waitFor(() => expect(addSeats).toHaveBeenCalledWith('event-1', 10));
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete Updated Jazz Night' }));
+    expect(window.confirm).toHaveBeenCalledWith(
+      'Delete "Updated Jazz Night"? This cannot be undone.',
+    );
     await waitFor(() => expect(deleteEvent).toHaveBeenCalledWith('event-1'));
   });
 });

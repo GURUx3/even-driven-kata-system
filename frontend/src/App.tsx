@@ -24,9 +24,12 @@ export function AppRoutes() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <div className="min-h-screen bg-[#f6f3ed] text-[#292438]">
+    <div className="app-shell">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Navigation />
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <main id="main" className="app-main">
         <Routes>
           <Route
             path="/"

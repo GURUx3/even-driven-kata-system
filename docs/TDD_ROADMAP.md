@@ -1,6 +1,6 @@
 # TDD Implementation Roadmap
 
-> **Current Status**: Phases 1–5 implementation is complete. Frontend screenshots remain to be captured; Phase 6 verification and submission preparation are in progress.
+> **Current Status**: Phases 1–5 implementation is complete. Phase 6 tests, screenshots, and README updates are complete; raw transcript exports are still needed, and commit `841fd32` is missing the required co-author trailer.
 > Execute each slice strictly in **RED → GREEN → REFACTOR** order with AI co-authored commits.
 
 ---
@@ -43,11 +43,11 @@
 - [x] Implement Booking modal & disabled states (`Sold Out` / `Event Started`).
 - [x] Implement `"My Bookings"` page with status badges and conditional `"Cancel"` action.
 - [x] Implement Admin UI (Create, Edit, Delete Event, Add Seats).
-- [ ] Capture application screenshots for `README.md`.
+- [x] Capture application screenshots for `README.md`.
 
 ## Phase 6 — Final Verification & Submission Prep
 
 - [x] Run full backend & frontend test suites and record actual test report in `README.md`.
 - [ ] Export complete, unedited AI session transcripts into `prompts/`.
-- [ ] Finalize `README.md` (`My AI Usage`, screenshots, setup instructions).
-- [ ] Verify Git commit history (`Co-authored-by` trailers) and optionally generate/verify `.bundle`.
+- [x] Finalize `README.md` (`My AI Usage`, screenshots, setup instructions).
+- [ ] Resolve submission history requirements: commit `841fd32` lacks a `Co-authored-by` trailer; generate/verify a `.bundle` if required.

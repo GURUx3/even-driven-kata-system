@@ -121,6 +121,10 @@ export function AdminPage() {
   }
 
   async function removeEvent(event: Event): Promise<void> {
+    if (!window.confirm(`Delete "${event.name}"? This cannot be undone.`)) {
+      return;
+    }
+
     setError('');
     try {
       await deleteEvent(event.id);
@@ -133,7 +137,7 @@ export function AdminPage() {
   function renderEventFields(value: EventInput, update: typeof updateCreateField, prefix = '') {
     return (
       <>
-        <label className="block text-xs font-bold text-[#655d6e]">
+        <label className="field">
           {prefix}Event code
           <input
             required
@@ -141,10 +145,10 @@ export function AdminPage() {
             value={value.eventCode}
             onChange={(event) => update('eventCode', event.target.value)}
             placeholder="e.g. GATHER-01"
-            className="mt-2 w-full rounded-xl border border-[#ded8d0] bg-[#fbfaf7] px-3.5 py-2.5 text-sm font-medium text-[#292438] placeholder:font-normal placeholder:text-[#aaa3ad] focus:border-[#c15a3e] focus:outline-none focus:ring-4 focus:ring-[#c15a3e]/10"
+            className="field__control"
           />
         </label>
-        <label className="block text-xs font-bold text-[#655d6e]">
+        <label className="field">
           {prefix}Event name
           <input
             required
@@ -152,10 +156,10 @@ export function AdminPage() {
             value={value.name}
             onChange={(event) => update('name', event.target.value)}
             placeholder="Give the event a name"
-            className="mt-2 w-full rounded-xl border border-[#ded8d0] bg-[#fbfaf7] px-3.5 py-2.5 text-sm font-medium text-[#292438] placeholder:font-normal placeholder:text-[#aaa3ad] focus:border-[#c15a3e] focus:outline-none focus:ring-4 focus:ring-[#c15a3e]/10"
+            className="field__control"
           />
         </label>
-        <label className="block text-xs font-bold text-[#655d6e]">
+        <label className="field">
           {prefix}Venue
           <input
             required
@@ -163,30 +167,30 @@ export function AdminPage() {
             value={value.venue}
             onChange={(event) => update('venue', event.target.value)}
             placeholder="Where is it happening?"
-            className="mt-2 w-full rounded-xl border border-[#ded8d0] bg-[#fbfaf7] px-3.5 py-2.5 text-sm font-medium text-[#292438] placeholder:font-normal placeholder:text-[#aaa3ad] focus:border-[#c15a3e] focus:outline-none focus:ring-4 focus:ring-[#c15a3e]/10"
+            className="field__control"
           />
         </label>
-        <label className="block text-xs font-bold text-[#655d6e]">
+        <label className="field">
           {prefix}Category
           <input
             required
             value={value.category}
             onChange={(event) => update('category', event.target.value)}
             placeholder="concert, theatre..."
-            className="mt-2 w-full rounded-xl border border-[#ded8d0] bg-[#fbfaf7] px-3.5 py-2.5 text-sm font-medium text-[#292438] placeholder:font-normal placeholder:text-[#aaa3ad] focus:border-[#c15a3e] focus:outline-none focus:ring-4 focus:ring-[#c15a3e]/10"
+            className="field__control"
           />
         </label>
-        <label className="block text-xs font-bold text-[#655d6e]">
+        <label className="field">
           {prefix}Date and time
           <input
             type="datetime-local"
             required
             value={value.dateTime}
             onChange={(event) => update('dateTime', event.target.value)}
-            className="mt-2 w-full rounded-xl border border-[#ded8d0] bg-[#fbfaf7] px-3 py-2.5 text-sm font-medium text-[#292438] focus:border-[#c15a3e] focus:outline-none focus:ring-4 focus:ring-[#c15a3e]/10"
+            className="field__control"
           />
         </label>
-        <label className="block text-xs font-bold text-[#655d6e]">
+        <label className="field">
           {prefix}Ticket price
           <input
             type="number"
@@ -196,10 +200,10 @@ export function AdminPage() {
             value={value.ticketPrice}
             onChange={(event) => update('ticketPrice', Number(event.target.value))}
             placeholder="0.00"
-            className="mt-2 w-full rounded-xl border border-[#ded8d0] bg-[#fbfaf7] px-3.5 py-2.5 text-sm font-medium text-[#292438] placeholder:font-normal placeholder:text-[#aaa3ad] focus:border-[#c15a3e] focus:outline-none focus:ring-4 focus:ring-[#c15a3e]/10"
+            className="field__control"
           />
         </label>
-        <label className="block text-xs font-bold text-[#655d6e]">
+        <label className="field">
           {prefix}Seats available
           <input
             type="number"
@@ -209,7 +213,7 @@ export function AdminPage() {
             value={value.seatsAvailable}
             onChange={(event) => update('seatsAvailable', Number(event.target.value))}
             placeholder="0"
-            className="mt-2 w-full rounded-xl border border-[#ded8d0] bg-[#fbfaf7] px-3.5 py-2.5 text-sm font-medium text-[#292438] placeholder:font-normal placeholder:text-[#aaa3ad] focus:border-[#c15a3e] focus:outline-none focus:ring-4 focus:ring-[#c15a3e]/10"
+            className="field__control"
           />
         </label>
       </>
@@ -217,153 +221,146 @@ export function AdminPage() {
   }
 
   return (
-    <section className="space-y-7 sm:space-y-9">
-      <header className="relative isolate overflow-hidden rounded-[2rem] bg-[#292238] px-6 py-7 text-white shadow-[0_22px_55px_rgba(41,34,56,0.14)] sm:px-9 sm:py-9">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-24 -z-10 size-64 rounded-full bg-[radial-gradient(circle_at_35%_40%,rgba(218,250,124,0.4),rgba(217,106,74,0.18)_42%,transparent_70%)]"
-        />
-        <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[#dafa7c]">Organizer studio</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">Manage events</h1>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-white/65 sm:text-base">
-          Make something worth showing up for. Create an event, keep the details current, and make room for more guests.
-        </p>
+    <section className="page-section admin-page">
+      <header className="page-heading">
+        <div>
+          <h1>Manage events</h1>
+          <p>Create an event, keep its details current, and make room for more guests.</p>
+        </div>
       </header>
 
-      {error && <p role="alert" className="rounded-xl border border-[#f1c5ba] bg-[#fff2ee] px-4 py-3 text-sm text-[#a34331]">{error}</p>}
+      {error && <p role="alert" className="notice notice--error">{error}</p>}
 
       <form
         onSubmit={(event) => void submitCreate(event)}
-        className="rounded-[1.7rem] border border-[#e7e1d8] bg-[#fffefa] p-5 shadow-[0_5px_18px_rgba(41,34,56,0.04)] sm:p-7"
+        className="admin-panel"
       >
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-[#eee9e2] pb-4">
+        <div className="panel-heading">
           <div>
-            <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#a6533d]">Start with the details</p>
-            <h2 className="mt-1 text-xl font-semibold tracking-[-0.03em] text-[#292438]">Create an event</h2>
+            <h2>Create an event</h2>
           </div>
-          <p className="text-xs font-medium text-[#8b8292]">Fields marked by the browser are required</p>
+          <p>Fields marked by the browser are required</p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="admin-form-grid">
           {renderEventFields(newEvent, updateCreateField)}
         </div>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#eee9e2] pt-5">
-          <p className="text-xs text-[#8b8292]">Your event will appear in the upcoming events list.</p>
-          <button
-            type="submit"
-            className="rounded-xl bg-[#d96a4a] px-5 py-3 text-sm font-bold text-white shadow-[0_7px_16px_rgba(217,106,74,0.18)] transition-[background-color,box-shadow,transform] duration-150 ease-out hover:bg-[#c85a3c] hover:shadow-[0_9px_20px_rgba(217,106,74,0.24)] active:scale-[0.96]"
-          >
+        <div className="admin-panel__footer">
+          <p>Your event will appear in the upcoming events list.</p>
+          <button type="submit" className="button button--primary">
             Create event
           </button>
         </div>
       </form>
 
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+      <section className="admin-events" aria-labelledby="admin-events-title">
+        <div className="section-heading">
           <div>
-            <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#a6533d]">Your lineup</p>
-            <h2 className="mt-1 text-2xl font-semibold tracking-[-0.035em] text-[#292438]">Your events</h2>
+            <h2 id="admin-events-title">Your events</h2>
           </div>
           {!loading && (
-            <span className="rounded-full border border-[#e7e1d8] bg-[#fffefa] px-3 py-1.5 text-xs font-bold tabular-nums text-[#655d6e]">
+            <span className="result-count">
               {events.length} {events.length === 1 ? 'event' : 'events'}
             </span>
           )}
         </div>
         {loading ? (
-          <p role="status" className="rounded-2xl border border-[#e7e1d8] bg-[#fffefa] px-5 py-8 text-center text-sm font-medium text-[#827a89]">Loading your events…</p>
+          <div className="event-skeleton-list" role="status" aria-label="Loading events">
+            {[0, 1, 2].map((item) => (
+              <div className="booking-skeleton" key={item} aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+            ))}
+          </div>
         ) : events.length === 0 ? (
-          <div className="rounded-[1.6rem] border border-dashed border-[#d9d0c6] bg-[#fffefa]/70 px-6 py-9 text-center">
-            <p className="text-base font-semibold text-[#292438]">No upcoming events to manage.</p>
-            <p className="mt-1 text-sm text-[#827a89]">Create one above and it will appear here.</p>
+          <div className="empty-state">
+            <h2>No upcoming events to manage.</h2>
+            <p>Create one above and it will appear here.</p>
           </div>
         ) : (
-          events.map((event) => (
-            <article key={event.id} className="overflow-hidden rounded-[1.6rem] border border-[#e7e1d8] bg-[#fffefa] shadow-[0_4px_14px_rgba(41,34,56,0.04)]">
-              <div className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6">
-                <div className="min-w-0">
-                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#a6533d]">{event.eventCode}</p>
-                  <h3 className="mt-1 text-xl font-semibold tracking-[-0.035em] text-[#292438]">{event.name}</h3>
-                  <p className="mt-2 text-sm text-[#827a89]">
-                    {event.venue} <span aria-hidden="true">·</span> {event.seatsAvailable} seats
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditing(event);
-                      setEditEvent(toInput(event));
-                    }}
-                    className="rounded-xl border border-[#ded8d0] px-3.5 py-2.5 text-sm font-semibold text-[#655d6e] transition-[background-color,border-color,transform] duration-150 hover:border-[#cfc5b9] hover:bg-[#f8f6f1] active:scale-[0.96]"
-                  >
-                    Edit {event.name}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void removeEvent(event)}
-                    className="rounded-xl border border-[#e4c4ba] px-3.5 py-2.5 text-sm font-semibold text-[#a34331] transition-[background-color,border-color,transform] duration-150 hover:border-[#d49d8c] hover:bg-[#fff2ee] active:scale-[0.96]"
-                  >
-                    Delete {event.name}
-                  </button>
-                </div>
-              </div>
-
-              {editing?.id === event.id && (
-                <form
-                  onSubmit={(formEvent) => void submitUpdate(formEvent)}
-                  className="grid gap-4 border-t border-[#eee9e2] bg-[#fbfaf7] p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3"
-                >
-                  {renderEventFields(editEvent, updateEditField, 'Edit ')}
-                  <div className="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-3">
+          <div className="admin-event-list">
+            {events.map((event) => (
+              <article key={event.id} className="admin-event-card">
+                <div className="admin-event-card__head">
+                  <div className="admin-event-card__identity">
+                    <span>{event.eventCode}</span>
+                    <h3>{event.name}</h3>
+                    <p>{event.venue}</p>
+                    <p>{event.seatsAvailable} seats available</p>
+                  </div>
+                  <div className="admin-event-card__actions">
                     <button
-                      type="submit"
-                      className="rounded-xl bg-[#292238] px-4 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#443653] active:scale-[0.96]"
+                      type="button"
+                      onClick={() => {
+                        setEditing(event);
+                        setEditEvent(toInput(event));
+                      }}
+                      className="button button--quiet"
                     >
-                      Save event changes
+                      Edit {event.name}
                     </button>
                     <button
                       type="button"
-                      onClick={() => setEditing(null)}
-                      className="rounded-xl border border-[#ded8d0] px-4 py-2.5 text-sm font-semibold text-[#655d6e] transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.96]"
+                      onClick={() => void removeEvent(event)}
+                      className="button button--danger"
                     >
-                      Discard changes
+                      Delete {event.name}
                     </button>
                   </div>
-                </form>
-              )}
+                </div>
 
-              <form
-                onSubmit={(formEvent) => {
-                  formEvent.preventDefault();
-                  void addEventSeats(event);
-                }}
-                className="flex flex-wrap items-end gap-3 border-t border-[#eee9e2] bg-[#fbfaf7] p-5 sm:px-6"
-              >
-                <label className="text-xs font-bold text-[#655d6e]">
-                  Seats to add to {event.name}
-                  <input
-                    type="number"
-                    min="1"
-                    step="1"
-                    value={seatCounts[event.id] ?? ''}
-                    onChange={(inputEvent) =>
-                      setSeatCounts((current) => ({
-                        ...current,
-                        [event.id]: inputEvent.target.value,
-                      }))
-                    }
-                    className="mt-2 block w-40 rounded-xl border border-[#ded8d0] bg-white px-3.5 py-2.5 text-sm font-medium text-[#292438] focus:border-[#c15a3e] focus:outline-none focus:ring-4 focus:ring-[#c15a3e]/10"
-                  />
-                </label>
-                <button
-                  type="submit"
-                  className="rounded-xl border border-[#d7c7bb] bg-white px-4 py-2.5 text-sm font-semibold text-[#8c4a35] transition-[background-color,border-color,transform] duration-150 hover:border-[#bb8d78] hover:bg-[#fff7f2] active:scale-[0.96]"
+                {editing?.id === event.id && (
+                  <form
+                    onSubmit={(formEvent) => void submitUpdate(formEvent)}
+                    className="admin-edit-form"
+                  >
+                    {renderEventFields(editEvent, updateEditField, 'Edit ')}
+                    <div className="admin-edit-form__actions">
+                      <button type="submit" className="button button--primary">
+                        Save event changes
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditing(null)}
+                        className="button button--quiet"
+                      >
+                        Discard changes
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+                <form
+                  onSubmit={(formEvent) => {
+                    formEvent.preventDefault();
+                    void addEventSeats(event);
+                  }}
+                  className="seat-form"
                 >
-                  Add seats to {event.name}
-                </button>
-              </form>
-            </article>
-          ))
+                  <label className="field">
+                    Seats to add to {event.name}
+                    <input
+                      type="number"
+                      min="1"
+                      step="1"
+                      value={seatCounts[event.id] ?? ''}
+                      onChange={(inputEvent) =>
+                        setSeatCounts((current) => ({
+                          ...current,
+                          [event.id]: inputEvent.target.value,
+                        }))
+                      }
+                      className="field__control"
+                    />
+                  </label>
+                  <button type="submit" className="button button--quiet">
+                    Add seats to {event.name}
+                  </button>
+                </form>
+              </article>
+            ))}
+          </div>
         )}
       </section>
     </section>

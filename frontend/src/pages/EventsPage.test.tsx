@@ -69,7 +69,62 @@ describe('EventsPage', () => {
     );
   });
 
-  it('books the requested ticket count from the booking dialog', async () => {
+  it('reveals date and price filters only when advanced filters are opened', async () => {
+    render(<EventsPage />);
+    await screen.findByRole('heading', { name: 'Jazz in the Park' });
+
+    const advancedFilters = screen.getByText('Date and price filters');
+    const disclosure = advancedFilters.closest('details');
+
+    expect(disclosure).not.toHaveAttribute('open');
+    expect(screen.getByLabelText('Starting after')).not.toBeVisible();
+    fireEvent.click(advancedFilters);
+
+    expect(disclosure).toHaveAttribute('open');
+    expect(screen.getByLabelText('Starting after')).toBeVisible();
+    expect(screen.getByLabelText('Minimum price')).toBeVisible();
+  });
+
+  it('submits the selected date and price limits from advanced filters', async () => {
+    render(<EventsPage />);
+    await screen.findByRole('heading', { name: 'Jazz in the Park' });
+    fireEvent.click(screen.getByText('Date and price filters'));
+    fireEvent.change(screen.getByLabelText('Starting after'), {
+      target: { value: '2027-01-02T18:30' },
+    });
+    fireEvent.change(screen.getByLabelText('Minimum price'), {
+      target: { value: '25' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Search events' }));
+
+    await waitFor(() =>
+      expect(searchEvents).toHaveBeenCalledWith(
+        expect.objectContaining({
+          startDate: new Date('2027-01-02T18:30').toISOString(),
+          minPrice: 25,
+        }),
+      ),
+    );
+  });
+
+  it('clears an empty search and restores upcoming events', async () => {
+    vi.mocked(searchEvents).mockResolvedValueOnce([]);
+    render(<EventsPage />);
+    await screen.findByRole('heading', { name: 'Jazz in the Park' });
+
+    fireEvent.change(screen.getByLabelText('Event name'), {
+      target: { value: 'No match' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Search events' }));
+    expect(await screen.findByText('No events match those filters.')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+
+    expect(await screen.findByRole('heading', { name: 'Jazz in the Park' })).toBeInTheDocument();
+    expect(getEvents).toHaveBeenCalledTimes(2);
+  });
+
+  it('shows a booking confirmation before closing the dialog', async () => {
     render(<EventsPage />);
     await screen.findByRole('heading', { name: 'Jazz in the Park' });
 
@@ -79,6 +134,13 @@ describe('EventsPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Confirm booking' }));
 
     await waitFor(() => expect(bookTickets).toHaveBeenCalledWith('event-1', 2));
+    expect(await screen.findByRole('status')).toHaveTextContent('Booking confirmed');
+    expect(screen.getByRole('heading', { name: "You're booked" })).toBeInTheDocument();
+    expect(screen.getByText('2 tickets')).toBeInTheDocument();
+    expect(screen.getByText('$80.00')).toBeInTheDocument();
+    expect(dialog).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
     expect(dialog).not.toBeInTheDocument();
   });
 });
