@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { AuthLayout } from '../components/layout/AuthLayout';
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -25,13 +26,14 @@ export function LoginPage() {
   }
 
   return (
-    <section className="mx-auto mt-12 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Welcome to Gather</p>
-      <h1 className="mt-2 text-3xl font-bold text-slate-900">Welcome back</h1>
-      <p className="mt-2 text-sm text-slate-500">Sign in to find your next live experience.</p>
-
-      <form onSubmit={(event) => void submit(event)} className="mt-7 space-y-5">
-        <label className="block text-sm font-medium text-slate-700">
+    <AuthLayout
+      eyebrow="Welcome back"
+      title="Welcome back"
+      description="Sign in to find your next live experience."
+      footer={<>New here? <Link to="/register" className="font-semibold text-[#bd563b] underline decoration-[#bd563b]/30 underline-offset-4 hover:decoration-[#bd563b]">Create an account</Link></>}
+    >
+      <form onSubmit={(event) => void submit(event)} className="space-y-5">
+        <label className="block text-sm font-semibold text-[#493f56]">
           Email
           <input
             type="email"
@@ -39,10 +41,10 @@ export function LoginPage() {
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+            className="mt-2 w-full rounded-xl border border-[#ded8d0] bg-white px-4 py-3 text-[#292438] placeholder:text-[#aaa3ad] focus:border-[#c15a3e] focus:outline-none focus:ring-4 focus:ring-[#c15a3e]/10"
           />
         </label>
-        <label className="block text-sm font-medium text-slate-700">
+        <label className="block text-sm font-semibold text-[#493f56]">
           Password
           <input
             type="password"
@@ -50,22 +52,18 @@ export function LoginPage() {
             required
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+            className="mt-2 w-full rounded-xl border border-[#ded8d0] bg-white px-4 py-3 text-[#292438] placeholder:text-[#aaa3ad] focus:border-[#c15a3e] focus:outline-none focus:ring-4 focus:ring-[#c15a3e]/10"
           />
         </label>
-        {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
+        {error && <p role="alert" className="rounded-xl border border-[#f1c5ba] bg-[#fff2ee] px-4 py-3 text-sm text-[#a34331]">{error}</p>}
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-lg bg-indigo-600 px-4 py-3 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="w-full rounded-xl bg-[#d96a4a] px-4 py-3.5 font-semibold text-white shadow-[0_8px_18px_rgba(217,106,74,0.2)] transition-[background-color,box-shadow,transform] duration-150 ease-out hover:bg-[#c85a3c] hover:shadow-[0_10px_22px_rgba(217,106,74,0.26)] active:scale-[0.96] disabled:cursor-wait disabled:opacity-60"
         >
           {submitting ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
-
-      <p className="mt-6 text-center text-sm text-slate-600">
-        New here? <Link to="/register" className="font-semibold text-indigo-700">Create an account</Link>
-      </p>
-    </section>
+    </AuthLayout>
   );
 }

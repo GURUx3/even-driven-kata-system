@@ -5,17 +5,46 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  color: #0f172a;
-  background: #f8fafc;
+  color: #292438;
+  background: #f6f3ed;
+  font-optical-sizing: auto;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgb(244 229 211 / 44%), transparent 34rem),
+    #f6f3ed;
 }
 
 button,
 input {
   font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+::selection {
+  color: #292438;
+  background: #dafa7c;
+}
+
+:where(a, button, input):focus-visible {
+  outline: 3px solid #d96a4a;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
